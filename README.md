@@ -33,10 +33,20 @@ version. The plugin does not start an MCP server of its own.
 In a NetWiv project, run `dotnet tool restore` once and approve the `netwiv`
 server when Claude Code first loads it.
 
-### Codex and other agents
+### Codex
 
-Register the project's server as described in the
-[coding agents guide](https://netwiv.github.io/guides/coding-agents/), or paste
+```sh
+codex plugin marketplace add NetWiv/skills
+codex plugin add netwiv@netwiv
+```
+
+Codex installs plugins for all of your projects. Register the project's server
+as described in the [coding agents guide](https://netwiv.github.io/guides/coding-agents/)
+and start Codex from the project folder.
+
+### Other agents
+
+Register the project's server as described in the coding agents guide, or paste
 this prompt into the agent:
 
 ```text
