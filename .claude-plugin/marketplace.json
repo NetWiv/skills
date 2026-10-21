@@ -1,0 +1,16 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "netwiv",
+  "description": "NetWiv skills for coding agents.",
+  "owner": {
+    "name": "NetWiv",
+    "url": "https://netwiv.github.io"
+  },
+  "plugins": [
+    {
+      "name": "netwiv",
+      "source": "./",
+      "description": "Set up NetWiv and build NetWiv desktop apps with the project's read-only MCP server."
+    }
+  ]
+}

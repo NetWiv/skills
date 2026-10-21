@@ -1,0 +1,15 @@
+{
+  "name": "netwiv",
+  "displayName": "NetWiv",
+  "version": "1.0.0",
+  "description": "Skills for setting up NetWiv and building NetWiv desktop apps. Version-specific guides come from the project's own netwiv mcp server.",
+  "author": {
+    "name": "NetWiv",
+    "url": "https://netwiv.github.io"
+  },
+  "homepage": "https://netwiv.github.io",
+  "repository": "https://github.com/NetWiv/skills",
+  "license": "Apache-2.0",
+  "keywords": ["netwiv", "dotnet", "csharp", "desktop", "webview", "nativeaot", "blazor"],
+  "skills": ["./skills"]
+}
