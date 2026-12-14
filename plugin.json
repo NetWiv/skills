@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "netwiv",
   "version": "1.0.0",
-  "description": "Skills for setting up NetWiv and building NetWiv desktop apps. Version-specific guides come from the project's own netwiv mcp server.",
+  "description": "Set up NetWiv Desktop 0.4.1 and build .NET WebView apps with C# endpoints, a typed frontend SDK and read-only MCP tools.",
   "author": {
     "name": "NetWiv",
     "url": "https://netwiv.github.io"
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "NetWiv",
         "shortDescription": "Set up NetWiv and build its desktop apps.",
-        "longDescription": "Install the NetWiv CLI from a release bundle, create a project and connect its read-only MCP server. Then build and change NetWiv apps with the guides and project facts for the project's own NetWiv version.",
+        "longDescription": "Use a verified package feed or framework checkout to create a NetWiv Desktop app or integrate a web frontend. Connect the project MCP server, build typed C# endpoints and check permissions.",
         "developerName": "NetWiv",
         "category": "Developer Tools",
         "capabilities": ["Interactive", "Write", "MCP"],
@@ -24,7 +24,7 @@
         "defaultPrompt": [
           "Set up NetWiv in this folder.",
           "Help with this NetWiv app.",
-          "Add a C# command and call it from the frontend."
+          "Add a C# endpoint and call it from the frontend."
         ],
         "brandColor": "#512BD4"
       }

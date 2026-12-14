@@ -5,20 +5,26 @@ build NetWiv desktop apps.
 
 | Skill | Use it to |
 | --- | --- |
-| `netwiv` | Answer NetWiv questions and build or change an app: C# commands, generated frontend bindings, permissions, plugins, running and publishing |
-| `netwiv-setup` | Install the CLI from a release bundle, create a project and connect the project's MCP server |
+| `netwiv` | Build or change Desktop apps with C# endpoints, generated contracts, @netwiv/desktop, permissions and Blazor |
+| `netwiv-setup` | Restore the CLI, create an app from a verified feed or source checkout, integrate a frontend and connect MCP |
+
+For existing apps, match the installed SDK and generated contracts. The
+[0.4.1 guide](https://netwiv.github.io/guides/changes/) covers duplex uploads,
+native file selection, platform capabilities and update recovery. Select
+0.4.0 in the documentation version menu for earlier apps.
 
 ## How this fits with `netwiv mcp`
 
-The NetWiv CLI runs a read-only MCP server, `netwiv mcp`, from each project's own
-local CLI. It serves the guides for that project's NetWiv version and the
-project's configuration, capabilities and commands. Projects created with
-`netwiv new` register it in `.mcp.json`.
+These skills target NetWiv Desktop 0.4.1. Package apps pin `NetWiv.Toolchain`
+in the root `dotnet-tools.json`. Run `dotnet tool restore` there and register
+`dotnet tool run netwiv -- mcp` as a stdio server with the app root as its
+working directory. Source-reference apps use the matching checkout's CLI.
+See [setup and agent configuration](skills/netwiv-setup/SKILL.md).
 
-These skills hold only the workflow that does not change between NetWiv
-releases. They check the project's version through the server and read
-version-specific details from it, so one install works with every NetWiv
-version. The plugin does not start an MCP server of its own.
+The server exposes embedded guides, static project information, generated
+endpoint contracts and file-based permission rules. Check project references
+for package versions and host code for runtime grants. The plugin does not
+start a server of its own.
 
 ## Install
 
@@ -30,8 +36,8 @@ version. The plugin does not start an MCP server of its own.
 /reload-plugins
 ```
 
-In a NetWiv project, run `dotnet tool restore` once and approve the `netwiv`
-server when Claude Code first loads it.
+Merge the [stdio registration](skills/netwiv-setup/SKILL.md) into the app’s
+`.mcp.json` and approve the server when Claude Code first loads it.
 
 ### Codex
 
@@ -40,25 +46,20 @@ codex plugin marketplace add NetWiv/skills
 codex plugin add netwiv@netwiv
 ```
 
-Codex installs plugins for all of your projects. Register the project's server
-as described in the [coding agents guide](https://netwiv.github.io/guides/coding-agents/)
-and start Codex from the project folder.
+Use the [TOML registration](skills/netwiv-setup/SKILL.md) and start Codex
+from the app root.
 
 ### Other agents
 
-Register the project's server as described in the coding agents guide, or paste
-this prompt into the agent:
-
-```text
-Set up NetWiv for this folder by following https://netwiv.github.io/agents/setup.md.
-```
+Configure the same stdio command in your agent. Verify that
+`netwiv_project_info` selects the intended app. Use `netwiv_docs_read`
+without arguments to list embedded guides.
 
 ## Versioning
 
-The plugin version follows [semantic versioning](https://semver.org) for the
-skills themselves, not for NetWiv. Version-specific behavior belongs in the
-NetWiv CLI and its guides; when a NetWiv release needs different agent
-behavior, the skills branch on the version that `netwiv_project_info` reports.
+The plugin follows [semantic versioning](https://semver.org) independently
+of the framework. Existing Classic apps keep their own `NetWiv.Cli` manifest
+and matching guides. Both toolchains provide a command named `netwiv`.
 
 ## Bug reports
 
