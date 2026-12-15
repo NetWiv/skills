@@ -1,6 +1,6 @@
 ---
 name: netwiv
-description: Answer questions about NetWiv Desktop 0.4.1 and build, debug or change .NET WebView apps using C# endpoints, @netwiv/desktop, Blazor, permissions and the NetWiv.Toolchain CLI. Use netwiv-setup for installation, project creation and MCP registration.
+description: Answer questions about NetWiv Desktop 0.4.3 and build, debug or change .NET WebView apps using C# endpoints, @netwiv/desktop, Blazor, permissions and the NetWiv.Toolchain CLI. Use netwiv-setup for installation, project creation and MCP registration.
 ---
 
 # NetWiv Desktop
@@ -8,7 +8,7 @@ description: Answer questions about NetWiv Desktop 0.4.1 and build, debug or cha
 ## Identify the app
 
 Start at the app root containing `netwiv.conf.json`. Check the tool manifest,
-project references and frontend imports before applying Desktop 0.4.1 guidance.
+project references and frontend imports before applying Desktop 0.4.3 guidance.
 
 - Desktop uses `NetWiv.Toolchain`, `NetWiv.Desktop` and `@netwiv/desktop`.
   A source-based app can have project references with no tool manifest.
@@ -20,9 +20,9 @@ project references and frontend imports before applying Desktop 0.4.1 guidance.
 For a package app use `dotnet tool run netwiv -- --version` from its root.
 Compare the CLI version with the project's package references, including any
 central package versions. For a source app use the referenced checkout's CLI
-and guides. Check the frontend package or bundled modules too. For 0.4.0,
+and guides. Check the frontend package or bundled modules too. For earlier releases,
 select that documentation version and verify API availability against the
-project before using 0.4.1 features. Keep the app's own version separate.
+project before using newer features. Keep the app's own version separate.
 
 ## Inspect before editing
 
@@ -59,7 +59,7 @@ or required. Missing MCP alone need not block local work.
 
    ```csharp
    NetWiv.Desktop.Generated.DesktopEndpoints.Register(builder.Endpoints);
-   builder.Permissions.AllowLocal("greet");
+   builder.Permissions.AllowLocal(NetWiv.Desktop.Generated.DesktopEndpoints.Commands.greet);
    ```
 
    Denial wins. Keep backend grants distinct from document grants. Check the
@@ -91,7 +91,7 @@ or required. Missing MCP alone need not block local work.
   response sizes. Buffered `[Body] ReadOnlyMemory<byte>` still caps at 1 MiB.
 - For uploads, accept a borrowed `Stream` alongside JSON arguments. Read it
   asynchronously with the cancellation token. Do not retain or dispose it.
-  Use `upload` for a JSON result. In 0.4.1 use `uploadStream` for concurrent
+  Use `upload` for a JSON result. Since 0.4.1 use `uploadStream` for concurrent
   JSON items or `uploadBinary` for response bytes. Await each write. Aborting
   or exiting the iterator cancels both directions. The DI scope lasts until
   response completion or disposal.
@@ -103,7 +103,7 @@ or required. Missing MCP alone need not block local work.
 - For a granted file served to a WebView, use `HandleStreamAsync` with a
   whole-file limit. The runtime closes a `ResourceResponse.FromStream` body.
 
-## Check 0.4.1 native behavior
+## Check native behavior
 
 - With `desktop.dialog.file`, call `api.dialog.selectFiles({ kind: 'OpenFiles' })`.
   Cancellation returns an empty array. Pass the original selection to
@@ -118,6 +118,28 @@ or required. Missing MCP alone need not block local work.
   cancellation while pending. Workspace moves are host-only on Sway.
 - On macOS Dock progress applies to the app. For inspection on macOS 13.3+
   enable DevTools and use Safari's Develop menu.
+
+## Release contracts and assets (0.4.3)
+
+Default IPC is `named`. Keep permissions explicit in both modes. For `opaque`:
+
+- Use generated `DesktopEndpoints.Commands` and `DesktopEndpoints.Events` for
+  grants, registration and policies. Supply `--contract` to `permissions compile`.
+  Generate the Release contract before Vite. Use static imports and calls with
+  `createCommands`. Configure `sharedClient` in `@netwiv/desktop/vite` for a
+  shared client module. Dynamic command lookup is unsupported.
+- Mark only selected DTO fields with `[IpcField]`. Keep persistence and public
+  JSON contracts separate. Check generated `fieldIds`. For independent clients
+  and servers compare contract fingerprints before dispatch, including rollback.
+- Use NativeAOT or trimmed self-contained managed publishing. Keep Blazor
+  Hybrid on named IPC with untrimmed managed publishing.
+- `protectAssets` is independent. Use `AssetBundle.FromApplication`, keep
+  secrets out of web assets and omit duplicate loose copies. The app contains
+  the decryption key. This does not prevent runtime inspection.
+- Use a fresh output directory. Run `netwiv audit --published <folder> --contract
+  <internal-contract> --strict` on published and extracted payloads. Keep the
+  seed, contract, development schema, source maps and detailed findings private.
+  See https://netwiv.github.io/guides/application-protection/ for setup.
 
 ## Publish and update
 
@@ -136,7 +158,7 @@ checkout's `docs/desktop-update-lifecycle.md` for platform conditions.
 ## Develop with Hot Reload
 
 Run `dotnet tool run netwiv -- dev` from a package app root. For source apps
-use the matching checkout's CLI with `--directory`. Current 0.4.1 managed
+use the matching checkout's CLI with `--directory`. Current 0.4.3 managed
 Debug builds enable Hot Reload by default. Check the CLI help and startup
 log on older builds. Stop dev with Ctrl+C before publishing.
 

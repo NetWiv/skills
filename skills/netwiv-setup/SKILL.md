@@ -1,6 +1,6 @@
 ---
 name: netwiv-setup
-description: Set up NetWiv Desktop 0.4.1, restore the project CLI, create an app, integrate a web frontend or connect and verify a project's read-only NetWiv MCP server.
+description: Set up NetWiv Desktop 0.4.3, restore the project CLI, create an app, integrate a web frontend or connect and verify a project's read-only NetWiv MCP server.
 ---
 
 # Set up NetWiv Desktop
@@ -44,7 +44,7 @@ a dedicated bootstrap tool directory.
 
 ```powershell
 $feed = (Resolve-Path './packages').Path
-$version = '0.4.1'
+$version = '0.4.3'
 dotnet tool install NetWiv.Toolchain --tool-path ./tools --version $version --add-source $feed
 ./tools/netwiv init MyApp --framework net10.0 --version $version --source $feed --yes
 Set-Location MyApp
@@ -66,8 +66,8 @@ contract when needed. Run `dotnet tool run netwiv -- dev` to launch the app.
 
 ## Upgrade an existing Desktop app when requested
 
-- For 0.4.1, align the local tool manifest, NetWiv package versions and
-  `@netwiv/desktop` dependency or bundled browser modules. Keep 0.4.0 pins
+- For 0.4.3, align the local tool manifest, NetWiv package versions and
+  `@netwiv/desktop` dependency or bundled browser modules. Keep existing pins
   during a restore. Preserve the application's own release version.
 - For source references, verify the referenced checkout and its CLI. Rebuild
   the configured host, regenerate TypeScript and schema files, then run the
@@ -77,6 +77,19 @@ contract when needed. Run `dotnet tool run netwiv -- dev` to launch the app.
   version when you omit `--version`. A conflicting explicit version fails.
   For a new package, specify the version so the CLI writes a project-local
   `PackageVersion`. Leave shared `Directory.Packages.props` intact.
+
+## Check 0.4.3 release settings
+
+- Keep the default named IPC and ordinary assets unless the project opts in.
+  Read `deployment.ipc.identifierMode`, `deployment.protectAssets` and
+  `deployment.whiteLabel` independently. Debug behavior cannot verify Release.
+- For opaque IPC, check for the matching `@netwiv/desktop/vite` entry, Vite,
+  TypeScript and a generated `ipc.contract.json` before the frontend build.
+  Confirm `NETWIV_IPC_SEED_FILE` points outside the project. Never print the
+  seed or replace it during restore. A new seed changes the wire contract.
+- For existing protected apps, check `AssetBundle.FromApplication` and remove
+  duplicate asset packaging only as part of an authorized migration. Follow
+  https://netwiv.github.io/guides/application-protection/ for Release checks.
 
 ## Source apps and starter choices
 
@@ -88,7 +101,7 @@ dotnet run --project src/NetWiv.Toolchain -- dev --directory MyApp
 ```
 
 This mode skips the local tool manifest. Use the checkout's CLI for subsequent
-commands. In 0.4.1, Enter, `--yes` and noninteractive creation default to
+commands. In 0.4.3, Enter, `--yes` and noninteractive creation default to
 `net10.0`. Pass the target explicitly when working across CLI versions. Use net8.0 and net9.0 only for compatibility
 with existing projects. Both have reached Microsoft end of support. Check
 `global.json` and the installed SDK separately from the project target.
@@ -103,7 +116,7 @@ with existing projects. Both have reached Microsoft end of support. Check
 
 ## Verify the development loop
 
-For current 0.4.1 managed Debug apps, plain `dev` starts Hot Reload for web
+For current 0.4.3 managed Debug apps, plain `dev` starts Hot Reload for web
 and Blazor Hybrid projects. Look for `[dev] Managed Hot Reload enabled.`.
 Use `--no-hot-reload` to watch with full restarts or `--no-watch` for one
 run. Stop the session with Ctrl+C before publishing.

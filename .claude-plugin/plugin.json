@@ -2,7 +2,7 @@
   "name": "netwiv",
   "displayName": "NetWiv",
   "version": "1.0.0",
-  "description": "Set up NetWiv Desktop 0.4.1 and build .NET WebView apps with C# endpoints, a typed frontend SDK and read-only MCP tools.",
+  "description": "Set up NetWiv Desktop 0.4.3 and build .NET WebView apps with C# endpoints, a typed frontend SDK and read-only MCP tools.",
   "author": {
     "name": "NetWiv",
     "url": "https://netwiv.github.io"

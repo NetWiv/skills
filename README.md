@@ -9,13 +9,15 @@ build NetWiv desktop apps.
 | `netwiv-setup` | Restore the CLI, create an app from a verified feed or source checkout, integrate a frontend and connect MCP |
 
 For existing apps, match the installed SDK and generated contracts. The
-[0.4.1 guide](https://netwiv.github.io/guides/changes/) covers duplex uploads,
-native file selection, platform capabilities and update recovery. Select
-0.4.0 in the documentation version menu for earlier apps.
+[0.4.3 guide](https://netwiv.github.io/guides/changes/) covers generated IPC
+identifiers, the Vite plugin and release packaging. See the
+[distribution guide](https://netwiv.github.io/guides/application-protection/)
+for opt-in settings and artifact checks. For older apps, select the matching
+documentation version before changing any project references.
 
 ## How this fits with `netwiv mcp`
 
-These skills target NetWiv Desktop 0.4.1. Package apps pin `NetWiv.Toolchain`
+These skills target NetWiv Desktop 0.4.3. Package apps pin `NetWiv.Toolchain`
 in the root `dotnet-tools.json`. Run `dotnet tool restore` there and register
 `dotnet tool run netwiv -- mcp` as a stdio server with the app root as its
 working directory. Source-reference apps use the matching checkout's CLI.
